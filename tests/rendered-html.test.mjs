@@ -12,7 +12,7 @@ test("homepage renders current proof, reviews, and opportunity messaging", async
   const html = await renderedPage("index.html");
 
   assert.match(html, /Event producer specializing in talent buying &amp; marketing with hands-on experience in operations, staffing, and premium hospitality/);
-  assert.match(html, /349/);
+  assert.match(html, /354/);
   assert.match(html, /Selected Google reviews/);
   assert.match(html, /Let’s build the next event/);
   assert.match(html, /lancemtwolfe@gmail.com/);
@@ -29,8 +29,8 @@ test("career page renders positioning, resumes, and current proof total", async 
   assert.match(html, /Best-fit work/);
   assert.match(html, /Talent buying &amp; marketing/);
   assert.match(html, /Staffing \/ Staffing Management/);
-  assert.match(html, /Staffing \/ Staffing Management.{0,60}count\\":23/);
-  assert.match(html, /349/);
+  assert.match(html, /Staffing \/ Staffing Management.{0,60}count\\":24/);
+  assert.match(html, /354/);
   assert.match(html, /Connect on LinkedIn/);
   assert.match(html, /See staffing management credits/);
   assert.match(html, /role=Staffing%20%2F%20Staffing%20Management/);
@@ -55,6 +55,21 @@ test("timeline renders completed events without scheduled labels", async () => {
   assert.doesNotMatch(html, /Reset column order/);
   assert.equal(html.match(/<thead/g)?.length, 1, "timeline should render one shared table header");
   assert.ok(html.length < 900_000, `timeline HTML is unexpectedly large: ${html.length} characters`);
+});
+
+test("2026 timeline includes all five newly reconciled event credits and corrected details", async () => {
+  const html = await renderedPage("career/timeline/index.html");
+  const rows = (html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) ?? []).filter((row) => /2026<\/td>/.test(row));
+  assert.equal(rows.length, 30);
+  for (const event of ["Ultra Music Festival", "NASCAR Sonoma", "Vans Warped Tour Orlando", "Formula 1 Las Vegas Grand Prix", "Santa Monica Holiday Market"]) {
+    assert.equal(rows.filter((row) => row.includes(event)).length, 1);
+  }
+  assert.match(rows.find((row) => row.includes("NHL Stadium Series")) ?? "", /February 1, 2026/);
+  assert.match(rows.find((row) => row.includes("James Hardie")) ?? "", /Boca Raton, FL/);
+  assert.match(rows.find((row) => row.includes("American Century Championship")) ?? "", /Stateline, NV/);
+  assert.match(rows.find((row) => row.includes("Louder Than Life")) ?? "", /Bartender \/ Signage/);
+  assert.equal(rows.filter((row) => row.includes("Louder Than Life")).length, 1);
+  assert.ok(rows.every((row) => !row.includes("JACKPOT")));
 });
 
 test("Chronicles index exposes publication dates", async () => {
