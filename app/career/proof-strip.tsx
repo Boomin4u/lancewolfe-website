@@ -92,7 +92,7 @@ function StatesMap({ activeStates }: { activeStates: readonly string[] }) {
 
       <div className="flex items-center gap-2 border-t border-white/10 pt-3 text-[10px] text-slate-400">
         <span className="h-2.5 w-2.5 rounded-[3px] bg-sky-300" />
-        States and districts represented in completed event work
+        States and districts represented in event history
       </div>
     </div>
   );
@@ -106,11 +106,11 @@ function RoleBreakdown({ roles }: { roles: readonly { name: string; count: numbe
           <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/65">Career range</p>
           <p className="mt-1 text-sm font-semibold text-white">Credits by role</p>
         </div>
-        <p className="whitespace-nowrap text-[10px] text-slate-400">Completed work</p>
+        <p className="whitespace-nowrap text-[10px] text-slate-400">Career credits</p>
       </div>
 
       <p className="mt-3 text-xs leading-5 text-slate-400">
-        Completed credits spanning production, talent buying, marketing, staffing, hospitality, and operations.
+        Career credits spanning production, talent buying, marketing, staffing, hospitality, and operations, including confirmed year-end bookings.
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -147,7 +147,7 @@ function YearActivity({ years }: { years: readonly { year: number; count: number
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/65">Career momentum</p>
-          <p className="mt-1 text-sm font-semibold text-white">Completed events by year</p>
+          <p className="mt-1 text-sm font-semibold text-white">Event credits by year</p>
         </div>
         <p className="whitespace-nowrap text-[10px] text-slate-400">{years[0].year}–{years.at(-1)?.year}</p>
       </div>
@@ -161,7 +161,7 @@ function YearActivity({ years }: { years: readonly { year: number; count: number
             <div
               className="w-full rounded-t-md bg-sky-300/85 transition-colors group-hover/bar:bg-sky-200"
               style={{ height: `${Math.max(4, Math.round((year.count / maximum) * 100))}%` }}
-              title={`${year.year}: ${year.count} completed events`}
+              title={`${year.year}: ${year.count} event credits`}
             />
             <span className="pb-1 text-[8px] font-medium text-slate-500">{String(year.year).slice(-2)}</span>
           </div>

@@ -13,24 +13,24 @@ const timelineRows = eventHistorySections.flatMap((section) =>
   ),
 );
 
-const completedTimelineRows = timelineRows.filter((row) => row.status !== "Scheduled");
+const countedTimelineRows = timelineRows.filter((row) => row.status !== "Scheduled");
 
-const eventStartYear = Math.min(...completedTimelineRows.map((row) => row.year));
-const eventEndYear = Math.max(...completedTimelineRows.map((row) => row.year));
+const eventStartYear = Math.min(...countedTimelineRows.map((row) => row.year));
+const eventEndYear = Math.max(...countedTimelineRows.map((row) => row.year));
 const yearActivity = Array.from({ length: eventEndYear - eventStartYear + 1 }, (_, index) => {
   const year = eventStartYear + index;
   return {
     year,
-    count: completedTimelineRows.filter((row) => row.year === year).length,
+    count: countedTimelineRows.filter((row) => row.year === year).length,
   };
 });
 const stateCodes = new Set(
-  completedTimelineRows
+  countedTimelineRows
     .map((row) => row.location.split(",").pop()?.trim())
     .filter((state): state is string => typeof state === "string" && /^[A-Z]{2}$|^DC$/.test(state)),
 );
 
-const roleCounts = [...completedTimelineRows.reduce((counts, row) => {
+const roleCounts = [...countedTimelineRows.reduce((counts, row) => {
   const category = roleCategory(row.role);
   counts.set(category, (counts.get(category) ?? 0) + 1);
   return counts;
@@ -51,7 +51,7 @@ export const proofStats = [
   },
   {
     label: "Career event credits",
-    value: `${completedTimelineRows.length}`,
+    value: `${countedTimelineRows.length}`,
     roleCounts,
   },
 ] as const;

@@ -17,7 +17,7 @@ export type TimelineRow = {
   location: string;
   employer: string;
   role: string;
-  status?: "Scheduled";
+  status?: "Scheduled" | "Projected";
   href?: string;
 };
 
@@ -88,7 +88,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
     () => matchedRows.filter((row) => row.status === "Scheduled"),
     [matchedRows],
   );
-  const completedCount = rows.filter((row) => row.status !== "Scheduled").length;
+  const creditCount = rows.filter((row) => row.status !== "Scheduled").length;
 
   const groupedByYear = filteredRows.reduce<Array<[number, TimelineRow[]]>>((groups, row) => {
     const lastGroup = groups[groups.length - 1];
@@ -230,7 +230,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
           </div>
           <div className="text-left sm:text-right" aria-live="polite">
             <p className="text-xs font-medium text-slate-400">
-              Showing {filteredRows.length} of {completedCount} completed events
+              Showing {filteredRows.length} of {creditCount} event credits
             </p>
             {activeRoleBreakdown.length > 1 ? (
               <p className="mt-1 text-[11px] text-slate-500">
@@ -315,7 +315,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
       {scheduledRows.length > 0 ? (
         <section aria-labelledby="scheduled-events-heading" className="mt-4 rounded-[1.2rem] border border-sky-200/20 bg-sky-200/[0.055] p-4">
           <h2 id="scheduled-events-heading" className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-100">Scheduled events</h2>
-          <p className="mt-1 text-xs text-slate-400">Confirmed bookings · excluded from completed career credits.</p>
+          <p className="mt-1 text-xs text-slate-400">Confirmed bookings not included in career credit totals.</p>
           <div className="mt-3 space-y-2">
             {scheduledRows.map((entry) => (
               <article key={`${entry.year}-${entry.title}-${entry.dateLabel}`} className="flex flex-col gap-1.5 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -411,6 +411,9 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                                 {entry.title}{entry.status === "Scheduled" ? " (Scheduled)" : ""}
                               </span>
                             )}
+                            {entry.status === "Projected" ? (
+                              <span className="mt-1 block w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2 py-0.5 text-[10px] font-medium text-sky-100">Confirmed year-end booking</span>
+                            ) : null}
                           </td>
                           <td className="timeline-location whitespace-nowrap px-3 py-2.5 align-top text-slate-300">{entry.location}</td>
                           <td className="timeline-employer whitespace-nowrap px-3 py-2.5 align-top text-slate-300">{entry.employer}</td>

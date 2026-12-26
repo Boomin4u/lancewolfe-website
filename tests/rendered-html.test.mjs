@@ -12,7 +12,7 @@ test("homepage renders current proof, reviews, and opportunity messaging", async
   const html = await renderedPage("index.html");
 
   assert.match(html, /Event producer specializing in talent buying &amp; marketing with hands-on experience in operations, staffing, and premium hospitality/);
-  assert.match(html, /354/);
+  assert.match(html, /355/);
   assert.match(html, /Selected Google reviews/);
   assert.match(html, /Let’s build the next event/);
   assert.match(html, /lancemtwolfe@gmail.com/);
@@ -30,22 +30,21 @@ test("career page renders positioning, resumes, and current proof total", async 
   assert.match(html, /Talent buying &amp; marketing/);
   assert.match(html, /Staffing \/ Staffing Management/);
   assert.match(html, /Staffing \/ Staffing Management.{0,60}count\\":24/);
-  assert.match(html, /354/);
+  assert.match(html, /355/);
   assert.match(html, /Connect on LinkedIn/);
   assert.match(html, /See staffing management credits/);
   assert.match(html, /role=Staffing%20%2F%20Staffing%20Management/);
 });
 
-test("timeline separates scheduled events from completed history", async () => {
+test("timeline includes confirmed year-end booking in the career credits", async () => {
   const html = await renderedPage("career/timeline/index.html");
 
   assert.match(html, /Aftershock/);
   assert.match(html, /Seven Stars/);
-  assert.match(html, /Scheduled events/);
   assert.match(html, /JACKPOT NYE/);
   assert.match(html, /December 26-27, 2026/);
-  assert.match(html, /excluded from completed career credits/);
-  assert.match(html, /354/);
+  assert.match(html, /Confirmed year-end booking/);
+  assert.match(html, /355/);
   assert.match(html, /Employer/);
   assert.match(html, /Role/);
   assert.match(html, /timeline-filter-year/);
@@ -64,9 +63,11 @@ test("timeline separates scheduled events from completed history", async () => {
 test("2026 timeline includes all five newly reconciled event credits and corrected details", async () => {
   const html = await renderedPage("career/timeline/index.html");
   const rows = (html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) ?? []).filter((row) => /2026<\/td>/.test(row));
-  assert.equal(rows.length, 30);
-  assert.match(rows[0], /Santa Monica Holiday Market/);
-  assert.match(rows[0], /November–December 2026/);
+  assert.equal(rows.length, 31);
+  assert.match(rows[0], /JACKPOT NYE/);
+  assert.match(rows[0], /Confirmed year-end booking/);
+  assert.match(rows[1], /Santa Monica Holiday Market/);
+  assert.match(rows[1], /November–December 2026/);
   for (const event of ["Ultra Music Festival", "NASCAR Sonoma", "Vans Warped Tour Orlando", "Formula 1 Las Vegas Grand Prix", "Santa Monica Holiday Market"]) {
     assert.equal(rows.filter((row) => row.includes(event)).length, 1);
   }
@@ -75,7 +76,7 @@ test("2026 timeline includes all five newly reconciled event credits and correct
   assert.match(rows.find((row) => row.includes("American Century Championship")) ?? "", /Stateline, NV/);
   assert.match(rows.find((row) => row.includes("Louder Than Life")) ?? "", /Bartender \/ Signage/);
   assert.equal(rows.filter((row) => row.includes("Louder Than Life")).length, 1);
-  assert.ok(rows.every((row) => !row.includes("JACKPOT")));
+  assert.equal(rows.filter((row) => row.includes("JACKPOT")).length, 1);
 });
 
 test("Chronicles index exposes publication dates", async () => {
