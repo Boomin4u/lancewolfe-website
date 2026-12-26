@@ -62,7 +62,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
   );
   const [collapsedYears, setCollapsedYears] = useState(() => new Set<number>());
 
-  const filteredRows = useMemo(
+  const matchedRows = useMemo(
     () =>
       rows.filter((row) => {
         if (deferredFilters.query) {
@@ -79,6 +79,16 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
       }),
     [deferredFilters, rows],
   );
+
+  const filteredRows = useMemo(
+    () => matchedRows.filter((row) => row.status !== "Scheduled"),
+    [matchedRows],
+  );
+  const scheduledRows = useMemo(
+    () => matchedRows.filter((row) => row.status === "Scheduled"),
+    [matchedRows],
+  );
+  const completedCount = rows.filter((row) => row.status !== "Scheduled").length;
 
   const groupedByYear = filteredRows.reduce<Array<[number, TimelineRow[]]>>((groups, row) => {
     const lastGroup = groups[groups.length - 1];
@@ -220,7 +230,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
           </div>
           <div className="text-left sm:text-right" aria-live="polite">
             <p className="text-xs font-medium text-slate-400">
-              Showing {filteredRows.length} of {rows.length} events
+              Showing {filteredRows.length} of {completedCount} completed events
             </p>
             {activeRoleBreakdown.length > 1 ? (
               <p className="mt-1 text-[11px] text-slate-500">
@@ -300,6 +310,25 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
           </div>
         ) : null}
       </div>
+
+
+      {scheduledRows.length > 0 ? (
+        <section aria-labelledby="scheduled-events-heading" className="mt-4 rounded-[1.2rem] border border-sky-200/20 bg-sky-200/[0.055] p-4">
+          <h2 id="scheduled-events-heading" className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-100">Scheduled events</h2>
+          <p className="mt-1 text-xs text-slate-400">Confirmed bookings · excluded from completed career credits.</p>
+          <div className="mt-3 space-y-2">
+            {scheduledRows.map((entry) => (
+              <article key={`${entry.year}-${entry.title}-${entry.dateLabel}`} className="flex flex-col gap-1.5 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-medium text-white">{entry.title}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-300">{entry.dateLabel} · {entry.location} · {entry.employer} · {entry.role}</p>
+                </div>
+                <span className="w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-sky-100">Scheduled</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="mt-4">
         {filteredRows.length > 0 ? (
@@ -397,7 +426,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
           </div>
         ) : null}
 
-        {filteredRows.length === 0 ? (
+        {filteredRows.length === 0 && scheduledRows.length === 0 ? (
           <div className="rounded-[1.2rem] border border-dashed border-white/12 bg-white/[0.025] px-4 py-8 text-center">
             <p className="font-medium text-white">No events match this combination.</p>
             <button

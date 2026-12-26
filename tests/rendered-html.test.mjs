@@ -36,12 +36,16 @@ test("career page renders positioning, resumes, and current proof total", async 
   assert.match(html, /role=Staffing%20%2F%20Staffing%20Management/);
 });
 
-test("timeline renders completed events without scheduled labels", async () => {
+test("timeline separates scheduled events from completed history", async () => {
   const html = await renderedPage("career/timeline/index.html");
 
   assert.match(html, /Aftershock/);
   assert.match(html, /Seven Stars/);
-  assert.doesNotMatch(html, /\(Scheduled\)/);
+  assert.match(html, /Scheduled events/);
+  assert.match(html, /JACKPOT NYE/);
+  assert.match(html, /December 26-27, 2026/);
+  assert.match(html, /excluded from completed career credits/);
+  assert.match(html, /354/);
   assert.match(html, /Employer/);
   assert.match(html, /Role/);
   assert.match(html, /timeline-filter-year/);
@@ -61,6 +65,8 @@ test("2026 timeline includes all five newly reconciled event credits and correct
   const html = await renderedPage("career/timeline/index.html");
   const rows = (html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) ?? []).filter((row) => /2026<\/td>/.test(row));
   assert.equal(rows.length, 30);
+  assert.match(rows[0], /Santa Monica Holiday Market/);
+  assert.match(rows[0], /November–December 2026/);
   for (const event of ["Ultra Music Festival", "NASCAR Sonoma", "Vans Warped Tour Orlando", "Formula 1 Las Vegas Grand Prix", "Santa Monica Holiday Market"]) {
     assert.equal(rows.filter((row) => row.includes(event)).length, 1);
   }

@@ -44,7 +44,7 @@ const timelineRows: TimelineRow[] = eventHistorySections
         index,
         monthLabel: entry.monthLabel ?? "Unsorted",
         dateLabel: entry.dateLabel,
-        sortDate: parseStartDate(year.year, entry.dateLabel, entry.monthLabel ?? "Unsorted").getTime(),
+        sortDate: parseStartDate(year.year, entry.sortMonthLabel ?? entry.dateLabel, entry.monthLabel ?? "Unsorted").getTime(),
         title: entry.name,
         location: entry.location,
         employer: entry.employer ?? "Event Aces",

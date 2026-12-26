@@ -3,6 +3,7 @@ export type CareerTimelineEntry = {
   location: string;
   dateLabel: string;
   monthLabel?: string;
+  sortMonthLabel?: string;
   href?: string;
   url?: string;
   company?: string;
@@ -219,7 +220,8 @@ const rawEventHistorySections: CareerTimelineSection[] = [
           { name: "NASCAR Sonoma / Toyota Save Mart 350", location: "Sonoma, CA", dateLabel: "June 26-28, 2026", monthLabel: "June", employer: "Not specified", role: "Staffing", url: "https://www.sonomaraceway.com/" },
           { name: "Vans Warped Tour Orlando", location: "Orlando, FL", dateLabel: "November 14-15, 2026", monthLabel: "November", employer: "Event Aces", role: "Bartender" },
           { name: "Formula 1 Las Vegas Grand Prix", location: "Las Vegas, NV", dateLabel: "November 18-21, 2026", monthLabel: "November", employer: "Sweet & Chilli", role: "Bartender (Nike Suite)" },
-          { name: "Santa Monica Holiday Market", location: "Santa Monica, CA", dateLabel: "November–December 2026", monthLabel: "November", employer: "F & B Innovations", role: "Bartender" },
+          { name: "Santa Monica Holiday Market", location: "Santa Monica, CA", dateLabel: "November–December 2026", monthLabel: "November", sortMonthLabel: "December", employer: "F & B Innovations", role: "Bartender" },
+          { name: "JACKPOT NYE", location: "Las Vegas, NV", dateLabel: "December 26-27, 2026", monthLabel: "December", employer: "Event Aces", role: "Bartender", status: "Scheduled" },
         ],
       },
       {
