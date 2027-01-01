@@ -8,6 +8,7 @@ type PageMetadataOptions = {
   title: string;
   description: string;
   path: string;
+  robots?: Metadata["robots"];
   image?: string;
   imageAlt?: string;
 };
@@ -16,12 +17,14 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  robots,
   image = "/og.png",
   imageAlt = "Lance Wolfe personal website preview",
 }: PageMetadataOptions): Metadata {
   return {
     title,
     description,
+    ...(robots && { robots }),
     alternates: {
       canonical: path,
     },

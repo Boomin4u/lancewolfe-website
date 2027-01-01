@@ -7,6 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Lance Wolfe | Resume Hub",
   description: "The career subpage now lives in the main career hub.",
   path: "/career/operations/",
+  robots: { index: false, follow: true },
 });
 
 export default function OperationsPage() {
