@@ -46,3 +46,14 @@ Check these in order:
 - The site is intended to stay static.
 - Internal navigation should work from the exported files in `deploy`.
 - If you add new routes, make sure they are included in prerendering so they appear in the static export.
+
+## Unknown URLs
+
+The build exports a branded `/404.html` with navigation. A direct request for
+that file can return 200 even when the host serves its default error page for
+unknown paths. Check a fresh nonexistent URL after publication, including a
+nested path. Expect HTTP 404 and the “Page not found” page with “Back home”.
+
+If the response is the generic openresty page, request an internal custom error
+document mapping to `/404.html` from the hosting provider, preserving HTTP 404
+and the requested URL. Publishing the file alone cannot configure that routing.

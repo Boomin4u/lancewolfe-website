@@ -54,7 +54,7 @@ export function ChronicleArticle({
         childrenSpacingClassName="mt-4"
       >
       <article className="rounded-[1.45rem] border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-slate-300">
           <span>{entry.storyPeriod ?? entry.storyYear} story</span>
           <span>•</span>
           <span>Published {entry.date}</span>
@@ -74,7 +74,7 @@ export function ChronicleArticle({
               {section.paragraphs.map((paragraph, paragraphIndex) => (
                 <p
                   key={`${entry.slug}-${sectionIndex}-${paragraphIndex}`}
-                  className="text-sm leading-7 text-slate-300/88 sm:text-[15px]"
+                  className="text-base leading-7 text-slate-300"
                 >
                   {paragraph}
                 </p>
@@ -92,7 +92,7 @@ export function ChronicleArticle({
               ) : null}
 
               {section.bullets?.length ? (
-                <ul className="space-y-2 pl-4 text-sm leading-7 text-slate-300/88">
+                <ul className="space-y-2 pl-4 text-base leading-7 text-slate-300">
                   {section.bullets.map((bullet, bulletIndex) => (
                     <li key={`${entry.slug}-${sectionIndex}-${bulletIndex}`} className="list-disc">
                       {bullet}
