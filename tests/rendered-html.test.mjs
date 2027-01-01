@@ -91,13 +91,23 @@ test("Chronicles index exposes publication dates", async () => {
   assert.match(html, /From Consumer to Producer/);
 });
 
-test("sitemap includes every public career route", async () => {
+test("career hub stays indexable while legacy pointers remain navigable and out of the sitemap", async () => {
   const sitemap = await renderedPage("sitemap.xml");
+  const hub = await renderedPage("career/index.html");
+  const robots = (html) => [...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map((match) => match[1]);
 
-  assert.match(sitemap, /https:\/\/lancewolfe\.com\/career\/events\//);
-  assert.match(sitemap, /https:\/\/lancewolfe\.com\/career\/operations\//);
-  assert.match(sitemap, /https:\/\/lancewolfe\.com\/career\/staffing\//);
-  assert.match(sitemap, /https:\/\/lancewolfe\.com\/career\/timeline\//);
+  assert.ok(sitemap.includes("<loc>https://lancewolfe.com/career/</loc>"));
+  assert.ok(sitemap.includes("<loc>https://lancewolfe.com/career/timeline/</loc>"));
+  assert.deepEqual(robots(hub), ["index, follow"]);
+  assert.ok(hub.includes('<link rel="canonical" href="https://lancewolfe.com/career/"'));
+
+  for (const slug of ["events", "operations", "staffing"]) {
+    const html = await renderedPage(`career/${slug}/index.html`);
+    assert.ok(!sitemap.includes(`/career/${slug}/`), slug);
+    assert.deepEqual(robots(html), ["noindex, follow"], slug);
+    assert.match(html, /<a\b[^>]*href="\/career\/"[^>]*>Open career hub<\/a>/);
+    assert.match(html, /<a\b[^>]*href="\/career\/timeline\/"[^>]*>View timeline<\/a>/);
+  }
 });
 
 // Guard the hiring routes and the distinction between leading and supporting teams.
