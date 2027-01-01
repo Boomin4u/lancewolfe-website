@@ -152,3 +152,12 @@ test("retired Chronicle is unavailable and no longer linked", async () => {
   assert.doesNotMatch(retired, /The Power of Restraint|Iowa cornfield/);
   await assert.rejects(access(new URL("chronicles-power-of-restraint.jpg", outputRoot)), { code: "ENOENT" });
 });
+
+test("the exported error document offers navigation and stays out of search results", async () => {
+  const html = await renderedPage("404.html");
+  assert.match(html, /name="robots" content="noindex"/);
+  assert.match(html, /Page not found/);
+  assert.match(html, /<a\b[^>]*href="\/"[^>]*>Back home/);
+  assert.match(html, /href="\/career\/"/);
+  assert.match(html, /href="\/chronicles\/"/);
+});

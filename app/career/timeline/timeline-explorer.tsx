@@ -37,6 +37,19 @@ const emptyFilters: Filters = {
   state: "",
 };
 
+// Static exports contain every row. Run before the table paints, without hiding
+// unfiltered visits or the no-JavaScript fallback if the client bundle fails.
+const prepareFilteredVisit = `{
+  const params = new URLSearchParams(location.search);
+  if (${JSON.stringify(Object.keys(emptyFilters))}.some(key => params.get(key))) {
+    const style = document.createElement("style");
+    style.textContent = ".timeline-initial > .timeline-loading ~ * { display: none } .timeline-loading { display: block }";
+    document.head.append(style);
+    // Restore the static record if the application bundle failed to start.
+    window.addEventListener("load", () => setTimeout(() => style.remove(), 10000), { once: true });
+  }
+}`;
+
 function getState(location: string) {
   const state = location.split(",").pop()?.trim() ?? "";
   return /^[A-Z]{2}$|^DC$/.test(state) ? state : "Other";
@@ -49,7 +62,8 @@ function uniqueSorted(values: string[]) {
 export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [urlReady, setUrlReady] = useState(false);
-  const deferredFilters = useDeferredValue(filters);
+  // Apply the initial URL and reveal its results in the same render.
+  const deferredFilters = useDeferredValue(urlReady ? filters : null) ?? filters;
 
   const options = useMemo(
     () => ({
@@ -217,7 +231,13 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
   }
 
   return (
-    <div>
+    <div className={urlReady ? undefined : "timeline-initial"}>
+      <script dangerouslySetInnerHTML={{ __html: prepareFilteredVisit }} />
+      {!urlReady && (
+        <p role="status" className="timeline-loading mt-4 hidden text-sm text-slate-300">
+          Applying timeline filters…
+        </p>
+      )}
       <div className="sm:mt-5 rounded-[1.2rem] border border-white/10 bg-slate-950/22 p-3 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>

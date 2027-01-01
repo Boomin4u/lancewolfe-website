@@ -2,7 +2,7 @@
 
 import { geoAlbersUsa, geoPath } from "d3-geo";
 import { ArrowIcon } from "../arrow-icon";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import statesTopology from "us-atlas/states-10m.json";
@@ -44,7 +44,17 @@ const projection = geoAlbersUsa().fitExtent([[12, 12], [mapWidth - 12, mapHeight
 const statePath = geoPath(projection);
 
 function StatesMap({ activeStates }: { activeStates: readonly string[] }) {
-  const active = new Set(activeStates);
+  const [selectedCode, setSelectedCode] = useState("");
+  const states = useMemo(() => stateFeatures.flatMap((state) => {
+    const code = stateCodeByFips[String(state.id).padStart(2, "0")];
+    const path = code && statePath(state);
+    if (!path) return [];
+
+    const name = state.properties?.name ?? code;
+    const worked = activeStates.includes(code);
+    return [{ code, path, worked, label: `${name} (${code}) — ${worked ? "worked" : "no recorded events"}` }];
+  }).sort((a, b) => a.label.localeCompare(b.label)), [activeStates]);
+  const selection = states.find((state) => state.code === selectedCode);
 
   return (
     <div className="mx-auto w-full max-w-lg rounded-[1.25rem] border border-sky-200/20 bg-[#07111f]/95 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.48)] backdrop-blur-xl">
@@ -62,34 +72,46 @@ function StatesMap({ activeStates }: { activeStates: readonly string[] }) {
         aria-label={`United States map with ${activeStates.length} worked states highlighted`}
         className="mt-3 h-auto w-full overflow-visible"
       >
-        {stateFeatures.map((state) => {
-          const fips = String(state.id).padStart(2, "0");
-          const code = stateCodeByFips[fips];
-          if (!code) return null;
-
-          const isActive = active.has(code);
-          const name = state.properties?.name ?? code;
-          const path = statePath(state);
-          if (!path) return null;
-
-          return (
-            <path
-              key={code}
-              d={path}
-              aria-label={`${name}${isActive ? " — worked" : ""}`}
-              className={isActive
-                ? "fill-sky-300 stroke-sky-950/45 transition-colors hover:fill-sky-200"
-                : "fill-white/[0.045] stroke-white/25 transition-colors hover:fill-white/10"
-              }
-              strokeWidth="1.4"
-              vectorEffect="non-scaling-stroke"
-            >
-              <title>{`${name} (${code})${isActive ? " — worked" : ""}`}</title>
-            </path>
-          );
-        })}
+        {states.map(({ code, path, worked, label }) => (
+          <path
+            key={code}
+            d={path}
+            aria-label={label}
+            className={worked
+              ? "fill-sky-300 stroke-sky-950/45 transition-colors hover:fill-sky-200"
+              : "fill-white/[0.045] stroke-white/25 transition-colors hover:fill-white/10"
+            }
+            strokeWidth="1.4"
+            vectorEffect="non-scaling-stroke"
+          >
+            <title>{label}</title>
+          </path>
+        ))}
+        {selection && (
+          <path
+            aria-hidden="true"
+            pointerEvents="none"
+            d={selection.path}
+            className="fill-none stroke-white"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        )}
       </svg>
 
+      <label className="my-3 grid min-w-0 gap-1 text-sm text-slate-300">
+        Explore states and DC
+        <select
+          value={selectedCode}
+          onChange={(event) => setSelectedCode(event.target.value)}
+          className="min-w-0 rounded-xl border border-white/15 bg-slate-950 px-2 py-2 text-slate-100 focus-visible:outline-2 focus-visible:outline-sky-200"
+        >
+          <option value="">All states and DC</option>
+          {states.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
+        </select>
+      </label>
+      {/* The native control can clip longer labels on narrow screens. */}
+      {selection && <p aria-hidden="true" className="mb-3 text-sm text-white sm:hidden">{selection.label}</p>}
       <div className="flex items-center gap-2 border-t border-white/10 pt-3 text-[10px] text-slate-400">
         <span className="h-2.5 w-2.5 rounded-[3px] bg-sky-300" />
         States and districts represented in event history
