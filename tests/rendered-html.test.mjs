@@ -77,7 +77,9 @@ test("2026 timeline includes all five newly reconciled event credits and correct
   assert.match(rows.find((row) => row.includes("NHL Stadium Series")) ?? "", /February 1, 2026/);
   assert.match(rows.find((row) => row.includes("James Hardie")) ?? "", /Boca Raton, FL/);
   assert.match(rows.find((row) => row.includes("American Century Championship")) ?? "", /Stateline, NV/);
-  assert.match(rows.find((row) => row.includes("Louder Than Life")) ?? "", /Bartender \/ Signage/);
+  const louderThanLife = rows.find((row) => row.includes("Louder Than Life")) ?? "";
+  assert.match(louderThanLife, /SoHo \/ Danny Wimmer Presents/);
+  assert.match(louderThanLife, /Bartender \/ Signage/);
   assert.equal(rows.filter((row) => row.includes("Louder Than Life")).length, 1);
   assert.equal(rows.filter((row) => row.includes("JACKPOT")).length, 1);
 });

@@ -80,7 +80,7 @@ export default function CareerTimelinePage() {
             Event history
           </p>
           <h2 className="text-xl font-semibold text-white">Overview</h2>
-          <p className="max-w-2xl text-sm leading-6 text-slate-300/80">
+          <p className="max-w-2xl text-sm leading-6 text-slate-300">
             Browse the complete record or narrow it to the experience most relevant to your team.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default function CareerTimelinePage() {
 
         <TimelineExplorer rows={timelineRows} />
 
-        <div className="mt-5 text-sm text-slate-400">
+        <div className="mt-5 text-sm text-slate-300">
           Tip: open any linked event name to jump to the event’s official site when available.
         </div>
       </section>

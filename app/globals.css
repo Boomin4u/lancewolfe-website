@@ -111,12 +111,15 @@ a {
 }
 
 ::placeholder {
-  color: rgba(226, 232, 240, 0.45);
+  color: var(--color-slate-400);
 }
 
 .timeline-table {
   width: 100%;
-  min-width: 64rem;
+}
+
+.timeline-row td {
+  overflow-wrap: anywhere;
 }
 
 .timeline-column-date {
@@ -160,8 +163,6 @@ a {
 @media (max-width: 767px) {
   .timeline-table {
     display: block;
-    min-width: 0;
-    width: 100%;
   }
 
   .timeline-table thead {
@@ -197,7 +198,6 @@ a {
   .timeline-row td {
     display: block;
     padding: 0;
-    white-space: normal;
   }
 
   .timeline-date,
@@ -207,7 +207,7 @@ a {
   }
 
   .timeline-date {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -219,7 +219,7 @@ a {
   }
 
   .timeline-location {
-    color: rgba(148, 163, 184, 0.9);
+    color: var(--color-slate-300);
     font-size: 0.8125rem;
   }
 
@@ -231,7 +231,7 @@ a {
     background: rgba(255, 255, 255, 0.025);
     padding: 0.5rem 0.65rem !important;
     color: rgba(226, 232, 240, 0.92);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1.25rem;
   }
 
@@ -239,8 +239,8 @@ a {
   .timeline-role::before {
     display: block;
     margin-bottom: 0.15rem;
-    color: rgba(148, 163, 184, 0.72);
-    font-size: 0.5625rem;
+    color: var(--color-slate-400);
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;

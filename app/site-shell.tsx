@@ -130,10 +130,10 @@ export function SiteShell({
         {children ? <div className={childrenSpacingClassName}>{children}</div> : null}
 
         <footer className="mt-10 pt-4">
-          <div className="flex flex-col gap-4 border-t border-white/8 py-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-white/8 py-4 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
             <InternalNav
               href="/"
-              className="text-slate-500 transition hover:text-white"
+              className="text-slate-400 transition hover:text-white"
             >
               © {new Date().getFullYear()} Lance Wolfe
             </InternalNav>
