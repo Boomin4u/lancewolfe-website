@@ -50,7 +50,7 @@ function StatesMap({ activeStates }: { activeStates: readonly string[] }) {
     <div className="mx-auto w-full max-w-lg rounded-[1.25rem] border border-sky-200/20 bg-[#07111f]/95 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.48)] backdrop-blur-xl">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/65">Work footprint</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/65">Work footprint</p>
           <p className="mt-1 text-sm font-semibold text-white">Where the work has taken me</p>
         </div>
         <p className="whitespace-nowrap text-[10px] text-slate-400">{activeStates.length} highlighted</p>
@@ -103,7 +103,7 @@ function RoleBreakdown({ roles }: { roles: readonly { name: string; count: numbe
     <div className="mx-auto w-full max-w-lg rounded-[1.25rem] border border-sky-200/20 bg-[#07111f]/95 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.48)] backdrop-blur-xl">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/65">Career range</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/65">Career range</p>
           <p className="mt-1 text-sm font-semibold text-white">Credits by role</p>
         </div>
         <p className="whitespace-nowrap text-[10px] text-slate-400">Career credits</p>
@@ -146,7 +146,7 @@ function YearActivity({ years }: { years: readonly { year: number; count: number
     <div className="mx-auto w-full max-w-lg rounded-[1.25rem] border border-sky-200/20 bg-[#07111f]/95 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.48)] backdrop-blur-xl">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/65">Career momentum</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/65">Career momentum</p>
           <p className="mt-1 text-sm font-semibold text-white">Event credits by year</p>
         </div>
         <p className="whitespace-nowrap text-[10px] text-slate-400">{years[0].year}–{years.at(-1)?.year}</p>
@@ -155,7 +155,7 @@ function YearActivity({ years }: { years: readonly { year: number; count: number
       <div className="mt-4 flex h-36 items-end gap-1.5 border-b border-white/15 px-1">
         {years.map((year) => (
           <div key={year.year} className="group/bar flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-            <span className="text-[9px] font-semibold tabular-nums text-sky-100/75">
+            <span className="text-[11px] font-semibold tabular-nums text-sky-100/75">
               {year.count}
             </span>
             <div
@@ -163,7 +163,7 @@ function YearActivity({ years }: { years: readonly { year: number; count: number
               style={{ height: `${Math.max(4, Math.round((year.count / maximum) * 100))}%` }}
               title={`${year.year}: ${year.count} event credits`}
             />
-            <span className="pb-1 text-[8px] font-medium text-slate-500">{String(year.year).slice(-2)}</span>
+            <span className="pb-1 text-[11px] font-medium text-slate-400">{String(year.year).slice(-2)}</span>
           </div>
         ))}
       </div>
@@ -191,7 +191,7 @@ export function ProofStrip({ stats }: { stats: readonly ProofStat[] }) {
               <span className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{stat.value}</span>
               {expandable ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`h-4 w-4 text-sky-200 ${openStat === stat.label ? "rotate-180" : ""}`}><path d="m6 9 6 6 6-6" /></svg> : null}
             </span>
-            <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.28em] text-sky-100/75">{stat.label}</span>
+            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-100/75">{stat.label}</span>
           </>;
           return expandable ? (
             <button key={stat.label} type="button" aria-expanded={openStat === stat.label} aria-controls={panelId}

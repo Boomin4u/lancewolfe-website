@@ -221,10 +221,10 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
       <div className="sm:mt-5 rounded-[1.2rem] border border-white/10 bg-slate-950/22 p-3 sm:p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-sky-100/75">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-100/75">
               Explore the record
             </p>
-            <p className="mt-1 hidden text-sm leading-6 text-slate-300/80 sm:block">
+            <p className="mt-1 hidden text-sm leading-6 text-slate-300 sm:block">
               Filter the event history by the experience most relevant to you.
             </p>
           </div>
@@ -233,14 +233,14 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
               Showing {filteredRows.length} of {creditCount} event credits
             </p>
             {activeRoleBreakdown.length > 1 ? (
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-xs text-slate-400">
                 {activeRoleBreakdown.map(({ role, count }) => `${count} ${role}`).join(" + ")}
               </p>
             ) : null}
           </div>
         </div>
 
-        <label htmlFor="timeline-filter-query" className="mt-3 grid gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+        <label htmlFor="timeline-filter-query" className="mt-3 grid gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
           Search
           <input
             id="timeline-filter-query"
@@ -287,7 +287,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                 type="button"
                 onClick={() => updateFilter(filter.key, "")}
                 aria-label={`Remove ${filter.label} filter: ${filter.value}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/15 bg-sky-200/[0.07] px-2.5 py-1.5 text-[11px] text-sky-50 transition hover:border-sky-200/30 hover:bg-sky-200/[0.11]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/15 bg-sky-200/[0.07] px-2.5 py-1.5 text-xs text-sky-50 transition hover:border-sky-200/30 hover:bg-sky-200/[0.11]"
               >
                 <span className="text-sky-100/65">{filter.label}:</span> {filter.value}
                 <span aria-hidden="true">×</span>
@@ -314,7 +314,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
 
       {scheduledRows.length > 0 ? (
         <section aria-labelledby="scheduled-events-heading" className="mt-4 rounded-[1.2rem] border border-sky-200/20 bg-sky-200/[0.055] p-4">
-          <h2 id="scheduled-events-heading" className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-100">Scheduled events</h2>
+          <h2 id="scheduled-events-heading" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-100">Scheduled events</h2>
           <p className="mt-1 text-xs text-slate-400">Confirmed bookings not included in career credit totals.</p>
           <div className="mt-3 space-y-2">
             {scheduledRows.map((entry) => (
@@ -323,7 +323,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                   <p className="font-medium text-white">{entry.title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-300">{entry.dateLabel} · {entry.location} · {entry.employer} · {entry.role}</p>
                 </div>
-                <span className="w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-sky-100">Scheduled</span>
+                <span className="w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-sky-100">Scheduled</span>
               </article>
             ))}
           </div>
@@ -333,8 +333,8 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
       <div className="mt-4">
         {filteredRows.length > 0 ? (
           <div>
-            <div className="mb-2 flex items-center justify-end gap-2 text-xs">
-              <span className="mr-auto text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <div className="mb-2 flex flex-wrap items-center justify-end gap-2 text-xs">
+              <span className="mr-auto text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Year groups
               </span>
               <button
@@ -358,7 +358,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
             <div className="timeline-scroll overflow-x-auto">
               <table className="timeline-table table-fixed border-separate border-spacing-0">
                 <thead className="bg-white/[0.055]">
-                  <tr className="text-left text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                  <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     <th className="timeline-column-date px-3 py-3">Date</th>
                     <th className="timeline-column-event px-3 py-3">Event</th>
                     <th className="timeline-column-location px-3 py-3">Location</th>
@@ -382,7 +382,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                             <span className="text-lg font-semibold text-white">{year}</span>
                             <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
                             <span className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">
-                              {yearRows.length} events
+                              {yearRows.length} {yearRows.length === 1 ? "event" : "events"}
                             </span>
                             <span className={`text-slate-400 transition ${isCollapsed ? "" : "rotate-180"}`} aria-hidden="true">⌄</span>
                           </button>
@@ -393,7 +393,7 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                           key={`${entry.year}-${entry.title}-${entry.dateLabel}-${index}`}
                           className="timeline-row border-t border-white/6 text-sm text-slate-200/90 hover:bg-white/[0.03]"
                         >
-                          <td className="timeline-date whitespace-nowrap px-3 py-2.5 align-top text-[12px] text-slate-400">
+                          <td className="timeline-date px-3 py-2.5 align-top text-[13px] text-slate-300">
                             {entry.dateLabel}
                           </td>
                           <td className="timeline-event px-3 py-2.5 align-top">
@@ -412,12 +412,12 @@ export function TimelineExplorer({ rows }: { rows: TimelineRow[] }) {
                               </span>
                             )}
                             {entry.status === "Projected" ? (
-                              <span className="mt-1 block w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2 py-0.5 text-[10px] font-medium text-sky-100">Confirmed year-end booking</span>
+                              <span className="mt-1 block w-fit rounded-full border border-sky-100/20 bg-sky-200/10 px-2 py-0.5 text-[11px] font-medium text-sky-100">Confirmed year-end booking</span>
                             ) : null}
                           </td>
-                          <td className="timeline-location whitespace-nowrap px-3 py-2.5 align-top text-slate-300">{entry.location}</td>
-                          <td className="timeline-employer whitespace-nowrap px-3 py-2.5 align-top text-slate-300">{entry.employer}</td>
-                          <td className="timeline-role whitespace-nowrap px-3 py-2.5 align-top text-slate-300">{entry.role}</td>
+                          <td className="timeline-location px-3 py-2.5 align-top text-slate-300">{entry.location}</td>
+                          <td className="timeline-employer px-3 py-2.5 align-top text-slate-300">{entry.employer}</td>
+                          <td className="timeline-role px-3 py-2.5 align-top text-slate-300">{entry.role}</td>
                         </tr>
                       )) : null}
                     </tbody>
@@ -460,7 +460,7 @@ function FilterSelect({
   const id = `timeline-filter-${label.toLowerCase()}`;
 
   return (
-    <label htmlFor={id} className="grid gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+    <label htmlFor={id} className="grid gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
       {label}
       <select
         id={id}
